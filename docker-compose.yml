@@ -1,0 +1,26 @@
+services:
+  stackovermetrics:
+    image: ${DOCKER_REGISTRY-}stackovermetrics_image
+    container_name: stackovermetrics.api
+    build:
+      context: .
+      dockerfile: StackOverMetrics/Dockerfile
+    ports:
+        - "9090:9090"
+        - "9091:9091"
+    restart: always
+
+  stackovermetrics.database:
+    image: postgres:18
+    container_name: stackovermetrics.db
+    restart: always
+    environment:
+      - POSTGRES_DB=stackovermetrics_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres      
+    volumes:
+      - ./.containers/stackovermetrics_db_data:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+volumes:
+    stackovermetrics_db_data:

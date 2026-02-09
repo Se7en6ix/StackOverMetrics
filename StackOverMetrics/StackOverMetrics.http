@@ -1,0 +1,6 @@
+@StackOverMetrics_HostAddress = http://localhost:5195
+
+GET {{StackOverMetrics_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
